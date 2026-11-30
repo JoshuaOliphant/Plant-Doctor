@@ -22,35 +22,40 @@ load_dotenv()
 
 
 class ModelProvider(str, Enum):
-    """Supported model providers for plant classification."""
+    """Supported model providers for plant classification.
+
+    Prefixes follow pydantic-ai 2.x: `openai-chat:` keeps the Chat Completions
+    API these evals were run against (bare `openai:` now means the Responses
+    API), and `google:` replaces the removed `google-gla:` prefix.
+    """
     # Anthropic Claude models
     CLAUDE_HAIKU = "anthropic:claude-haiku-4-5-20251001"
     CLAUDE_SONNET = "anthropic:claude-sonnet-4-5-20250929"
 
     # OpenAI GPT-5 family (latest)
-    GPT_5_2 = "openai:gpt-5.2"
-    GPT_5 = "openai:gpt-5"
-    GPT_5_MINI = "openai:gpt-5-mini"
-    GPT_5_NANO = "openai:gpt-5-nano"
+    GPT_5_2 = "openai-chat:gpt-5.2"
+    GPT_5 = "openai-chat:gpt-5"
+    GPT_5_MINI = "openai-chat:gpt-5-mini"
+    GPT_5_NANO = "openai-chat:gpt-5-nano"
 
     # OpenAI GPT-4 family (legacy but still supported)
-    GPT_4O = "openai:gpt-4o"
-    GPT_4O_MINI = "openai:gpt-4o-mini"
-    GPT_4_1 = "openai:gpt-4.1"
-    GPT_4_1_MINI = "openai:gpt-4.1-mini"
-    GPT_4_1_NANO = "openai:gpt-4.1-nano"
+    GPT_4O = "openai-chat:gpt-4o"
+    GPT_4O_MINI = "openai-chat:gpt-4o-mini"
+    GPT_4_1 = "openai-chat:gpt-4.1"
+    GPT_4_1_MINI = "openai-chat:gpt-4.1-mini"
+    GPT_4_1_NANO = "openai-chat:gpt-4.1-nano"
 
     # Google Gemini 3 family (latest)
-    GEMINI_3_PRO = "google-gla:gemini-3-pro-preview"
-    GEMINI_3_FLASH = "google-gla:gemini-3-flash-preview"
+    GEMINI_3_PRO = "google:gemini-3-pro-preview"
+    GEMINI_3_FLASH = "google:gemini-3-flash-preview"
 
     # Google Gemini 2 family
-    GEMINI_2_FLASH = "google-gla:gemini-2.0-flash"
-    GEMINI_2_PRO = "google-gla:gemini-2.0-pro-exp-02-05"
+    GEMINI_2_FLASH = "google:gemini-2.0-flash"
+    GEMINI_2_PRO = "google:gemini-2.0-pro-exp-02-05"
 
     # Google Gemini 1.5 family (legacy)
-    GEMINI_1_5_FLASH = "google-gla:gemini-1.5-flash"
-    GEMINI_1_5_PRO = "google-gla:gemini-1.5-pro"
+    GEMINI_1_5_FLASH = "google:gemini-1.5-flash"
+    GEMINI_1_5_PRO = "google:gemini-1.5-pro"
 
 
 # Pricing per million tokens (input, output) in dollars
